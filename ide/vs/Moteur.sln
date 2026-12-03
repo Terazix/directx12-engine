@@ -1,0 +1,50 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30319.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Game", "Game\Game.vcxproj", "{09600375-7175-46C1-A5D4-1C9802862563}"
+	ProjectSection(ProjectDependencies) = postProject
+		{99DECD77-CEF7-4BB0-BC76-DF61F48E103E} = {99DECD77-CEF7-4BB0-BC76-DF61F48E103E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Moteur", "Moteur\Moteur.vcxproj", "{4579D95A-1E6D-4B4E-8955-9ADF3EC2C53B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "Engine\Engine.vcxproj", "{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09600375-7175-46C1-A5D4-1C9802862563}.Debug|x64.ActiveCfg = Debug|x64
+		{09600375-7175-46C1-A5D4-1C9802862563}.Debug|x64.Build.0 = Debug|x64
+		{09600375-7175-46C1-A5D4-1C9802862563}.Release|x64.ActiveCfg = Release|x64
+		{09600375-7175-46C1-A5D4-1C9802862563}.Release|x64.Build.0 = Release|x64
+		{4579D95A-1E6D-4B4E-8955-9ADF3EC2C53B}.Debug|x64.ActiveCfg = Debug|x64
+		{4579D95A-1E6D-4B4E-8955-9ADF3EC2C53B}.Debug|x64.Build.0 = Debug|x64
+		{4579D95A-1E6D-4B4E-8955-9ADF3EC2C53B}.Release|x64.ActiveCfg = Release|x64
+		{4579D95A-1E6D-4B4E-8955-9ADF3EC2C53B}.Release|x64.Build.0 = Release|x64
+		{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}.Debug|x64.ActiveCfg = Debug|x64
+		{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}.Debug|x64.Build.0 = Debug|x64
+		{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}.Release|x64.ActiveCfg = Release|x64
+		{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {397878FA-2326-48AC-AE21-C337D3E4C68E}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|x64">
+            <Configuration>Debug</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64">
+            <Configuration>Release</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <VCProjectVersion>17.0</VCProjectVersion>
+        <Keyword>Win32Proj</Keyword>
+        <ProjectGuid>{99DECD77-CEF7-4BB0-BC76-DF61F48E103E}</ProjectGuid>
+        <RootNamespace>Engine</RootNamespace>
+        <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <PropertyGroup Label="Vcpkg">
+        <VcpkgEnable>false</VcpkgEnable>
+        <VcpkgEnableManifest>false</VcpkgEnableManifest>
+        <VcpkgManifestRoot>..\..\..\config\</VcpkgManifestRoot>
+        <VcpkgInstalledDir>.\vcpkg_installed\$(VcpkgTriplet)\</VcpkgInstalledDir>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;" Label="Configuration">
+        <ConfigurationType>StaticLibrary</ConfigurationType>
+        <UseDebugLibraries>true</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+    </PropertyGroup>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;" Label="Vcpkg">
+        <VcpkgConfiguration>Debug</VcpkgConfiguration>
+    </PropertyGroup>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;" Label="Configuration">
+        <ConfigurationType>StaticLibrary</ConfigurationType>
+        <UseDebugLibraries>false</UseDebugLibraries>
+        <PlatformToolset>v143</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+    </PropertyGroup>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;" Label="Vcpkg">
+        <VcpkgConfiguration>Release</VcpkgConfiguration>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+    <ImportGroup Label="ExtensionSettings"/>
+    <ImportGroup Label="Shared"/>
+    <ImportGroup Label="PropertySheets" Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists(&apos;$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props&apos;)" Label="LocalAppDataPlatform"/>
+    </ImportGroup>
+    <ImportGroup Label="PropertySheets" Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">
+        <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists(&apos;$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props&apos;)" Label="LocalAppDataPlatform"/>
+    </ImportGroup>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">
+        <OutDir>$(ProjectDir)Build\$(Configuration)\</OutDir>
+        <IntDir>$(ProjectDir)Build\$(Configuration)\intermediate\</IntDir>
+    </PropertyGroup>
+    <PropertyGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">
+        <OutDir>$(ProjectDir)Build\$(Configuration)\</OutDir>
+        <IntDir>$(ProjectDir)Build\$(Configuration)\intermediate\</IntDir>
+    </PropertyGroup>
+    <ItemDefinitionGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <PrecompiledHeader>Use</PrecompiledHeader>
+            <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+        </ClCompile>
+        <Link>
+            <SubSystem>Console</SubSystem>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemDefinitionGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <SDLCheck>true</SDLCheck>
+            <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <ConformanceMode>true</ConformanceMode>
+            <PrecompiledHeader>Use</PrecompiledHeader>
+            <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+        </ClCompile>
+        <Link>
+            <SubSystem>Console</SubSystem>
+            <GenerateDebugInformation>false</GenerateDebugInformation>
+            <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="..\..\..\src\Engine\Camera.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Component.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentAI.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentAudio.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentCamera.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentCollider.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentHealth.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentInput.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentMesh.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentParticule.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentPhysics.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentRender.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentScore.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentTransform.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ComponentUI.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Buffers.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Light.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Pipeline.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12RootSignature.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Shader.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Texture.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\D3D12Window.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\DDSTextureLoader.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Entity.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\EntityManager.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\GameEngine.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\GameTimer.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Geometry.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Input.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Logs.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\main.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\MathHelper.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Mesh.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\pch.cpp">
+            <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">Create</PrecompiledHeader>
+            <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">Create</PrecompiledHeader>
+        </ClCompile>
+        <ClCompile Include="..\..\..\src\Engine\Script.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ScriptManager.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ScriptPlayerController.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\System.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemAI.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemAudio.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemCamera.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemCollider.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemeParticule.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemGameplay.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemHUD.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemInput.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemManager.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemPhysics.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemRender.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemScene.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemTransform.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\SystemUi.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Texture.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\ToolBox.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\UtilsImport.cpp"/>
+        <ClCompile Include="..\..\..\src\Engine\Vector.cpp"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="..\..\..\src\Engine\Camera.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Component.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentAI.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentAudio.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentCamera.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentCollider.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentHealth.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentInput.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentMesh.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentParticule.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentPhysics.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentRender.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentScore.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentTransform.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ComponentUI.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Buffers.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Light.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Pipeline.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12RootSignature.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Shader.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Texture.h"/>
+        <ClInclude Include="..\..\..\src\Engine\D3D12Window.h"/>
+        <ClInclude Include="..\..\..\src\Engine\d3dx12.h"/>
+        <ClInclude Include="..\..\..\src\Engine\DDSTextureLoader.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Entity.h"/>
+        <ClInclude Include="..\..\..\src\Engine\EntityManager.h"/>
+        <ClInclude Include="..\..\..\src\Engine\GameEngine.h"/>
+        <ClInclude Include="..\..\..\src\Engine\GameTimer.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Geometry.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Input.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Logs.h"/>
+        <ClInclude Include="..\..\..\src\Engine\main.h"/>
+        <ClInclude Include="..\..\..\src\Engine\MathHelper.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Mesh.h"/>
+        <ClInclude Include="..\..\..\src\Engine\pch.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Script.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ScriptManager.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ScriptPlayerController.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SEvent.h"/>
+        <ClInclude Include="..\..\..\src\Engine\System.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemAI.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemAudio.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemCamera.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemCollider.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemeParticule.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemGameplay.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemHUD.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemInput.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemManager.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemPhysics.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemRender.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemScene.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemTransform.h"/>
+        <ClInclude Include="..\..\..\src\Engine\SystemUi.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Texture.h"/>
+        <ClInclude Include="..\..\..\src\Engine\ToolBox.h"/>
+        <ClInclude Include="..\..\..\src\Engine\UtilsImport.h"/>
+        <ClInclude Include="..\..\..\src\Engine\UtilsMain.h"/>
+        <ClInclude Include="..\..\..\src\Engine\Vector.h"/>
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="..\..\..\src\Engine\color.hlsl"/>
+        <None Include="..\..\..\src\Engine\lighting.hlsl"/>
+        <None Include="..\..\..\src\Engine\particle.hlsl"/>
+        <None Include="..\..\..\src\Engine\PixelShader.hlsl"/>
+        <None Include="..\..\..\src\Engine\VertexShader.hlsl"/>
+    </ItemGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+    <ImportGroup Label="ExtensionTargets"/>
+</Project>
